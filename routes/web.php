@@ -109,9 +109,28 @@ Route::post('/trainers', function() {
 });
 
 // Route pour edit : renvoie sur un form pré-rempli 
-
+// RMB : route model binding
+Route::get('/trainers/{trainer}/edit', function(Trainer $trainer) {
+    return view('trainers.edit', compact('trainer'));
+});
 
 // Route pour update : traiter la modif et la sauvegarder en BDD
+Route::patch('/trainers/{trainer}', function(Trainer $trainer) {
+    // valide les données
+    request()->validate([
+        'name' => ['required', 'min:2', 'max:25'],
+        'genre' => ['required', 'boolean'],
+        'level' => ['required', 'integer', 'min:1', 'max:99'],
+        'image' => ['nullable'],
+    ]);
 
+    // mettre à jour le dresseur et le sauvegarder
+    $trainer->name = request('name');
+    $trainer->genre = request('genre');
+    $trainer->level = request('level');
+    $trainer->image = request('image');
+    $trainer->save();
+    return redirect('/trainers/'.$trainer->id);
+});
 
 // Route pour destroy : traiter la suppression
