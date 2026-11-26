@@ -5,6 +5,8 @@ use App\Models\Pokemon;
 use App\Models\Trainer;
 use App\Models\Pokedex;
 
+use App\Http\Controllers\TrainerController;
+
 Route::get('/', function () {
     return view('welcome');
 });
@@ -74,67 +76,12 @@ Route::post('/pokemons', function() {
 
 
 
-Route::get('/trainers/create', function() {
-    return view('trainers.create');
-});
-
-Route::get('/trainers/{trainer}', function(Trainer $trainer) {
-    return view('trainers.show', compact('trainer'));
-});
-
-Route::get('/trainers', function() {
-    $trainers = Trainer::all();
-    return view('trainers.index', compact('trainers'));
-});
 
 
-Route::post('/trainers', function() {
-    // valide les données
-    request()->validate([
-        'name' => ['required', 'min:2', 'max:25'],
-        'genre' => ['required', 'boolean'],
-        'level' => ['required', 'integer', 'min:1', 'max:99'],
-        'image' => ['nullable'],
-    ]);
-
-    // créer le dresseur et le sauvegarder
-    $t = new Trainer;
-    $t->name = request('name');
-    $t->genre = request('genre');
-    $t->level = request('level');
-    $t->image = request('image');
-    $t->save();
-    return redirect('/trainers/'.$t->id);
-
-});
-
-// Route pour edit : renvoie sur un form pré-rempli 
-// RMB : route model binding
-Route::get('/trainers/{trainer}/edit', function(Trainer $trainer) {
-    return view('trainers.edit', compact('trainer'));
-});
-
-// Route pour update : traiter la modif et la sauvegarder en BDD
-Route::patch('/trainers/{trainer}', function(Trainer $trainer) {
-    // valide les données
-    request()->validate([
-        'name' => ['required', 'min:2', 'max:25'],
-        'genre' => ['required', 'boolean'],
-        'level' => ['required', 'integer', 'min:1', 'max:99'],
-        'image' => ['nullable'],
-    ]);
-
-    // mettre à jour le dresseur et le sauvegarder
-    $trainer->name = request('name');
-    $trainer->genre = request('genre');
-    $trainer->level = request('level');
-    $trainer->image = request('image');
-    $trainer->save();
-    return redirect('/trainers/'.$trainer->id);
-});
-
-// Route pour destroy : traiter la suppression
-Route::delete('/trainers/{trainer}', function(Trainer $trainer) {
-    $trainer->delete();
-    return redirect('/trainers');
-});
+Route::get('/trainers/create', [TrainerController::class, 'create']);
+Route::get('/trainers/{trainer}', [TrainerController::class, 'show']);
+Route::get('/trainers',  [TrainerController::class, 'index']);
+Route::post('/trainers',  [TrainerController::class, 'store']);
+Route::get('/trainers/{trainer}/edit',  [TrainerController::class, 'edit']);
+Route::patch('/trainers/{trainer}',  [TrainerController::class, 'update']);
+Route::delete('/trainers/{trainer}',  [TrainerController::class, 'destroy']);
