@@ -19,8 +19,8 @@
                 <div class="inner">
                     <nav>
                         <ul>
-                            <li><a href="/pokemons">Home</a></li>
-                            <li><a href="/pokemons/create">Create</a></li>
+                            <li><a href="/pokemons">Pokemons</a></li>
+                            <li><a href="/trainers">Trainers</a></li>
                         </ul>
                     </nav>
                 </div>

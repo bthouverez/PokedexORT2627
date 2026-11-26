@@ -134,3 +134,7 @@ Route::patch('/trainers/{trainer}', function(Trainer $trainer) {
 });
 
 // Route pour destroy : traiter la suppression
+Route::delete('/trainers/{trainer}', function(Trainer $trainer) {
+    $trainer->delete();
+    return redirect('/trainers');
+});

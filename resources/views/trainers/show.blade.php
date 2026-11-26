@@ -6,13 +6,17 @@
 @section('content')
 
     <h1>{{ $trainer->name }}</h1>
+    <img src="{{ $trainer->image }}" class="float-right">
     <ul id="show">
-        <img src="{{ $trainer->image }}">
         <li>id : {{ $trainer->id }}</li>
         <li>genre : {{ $trainer->genre ? 'female' : 'male' }}</li>
         <li>level : {{ $trainer->level }}</li>
     </ul>
+    <br><br>
+    <a class="px-4 py-2 bg-yellow-600 rounded text-white" href="/trainers/{{ $trainer->id}}/edit">Edit</a>
+    <form action="/trainers/{{ $trainer->id }}" method="post">
+        @method('delete')
+        <button class="px-4 py-2 bg-red-600 rounded text-white">Delete</button>
+    </form>
 
-    <a href="/trainers/{{ $trainer->id-1}}">Previous</a>
-    <a href="/trainers/{{ $trainer->id+1}}">Next</a>
 @endsection

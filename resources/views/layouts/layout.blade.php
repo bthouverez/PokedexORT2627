@@ -15,7 +15,7 @@
 <body class="min-h-screen bg-poke-yellow bg-dots font-body text-ink antialiased">
  
     {{-- Barre de navigation --}}
-    <header class="sticky top-0 z-50 border-b-4 border-ink bg-poke-red shadow-[0_6px_0_0_#1A1A2E]">
+    <header class="top-0 z-50 border-b-4 border-ink bg-poke-red shadow-[0_6px_0_0_#1A1A2E]">
         <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
  
             <a href="/pokemons" class="group flex items-center gap-3">
@@ -33,14 +33,14 @@
             <ul class="flex items-center gap-3">
                 <li>
                     <a href="/pokemons"
-                       class="nav-link {{ request()->is('pokemons') ? 'nav-link-active' : '' }}">
-                        Accueil
+                       class="nav-link">
+                        Pokemons
                     </a>
                 </li>
                 <li>
-                    <a href="/pokemons/create"
-                       class="nav-link {{ request()->is('pokemons/create') ? 'nav-link-active' : '' }}">
-                        + Créer
+                    <a href="/trainers/"
+                       class="nav-link">
+                        Trainers
                     </a>
                 </li>
             </ul>
