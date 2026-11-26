@@ -86,3 +86,32 @@ Route::get('/trainers', function() {
     $trainers = Trainer::all();
     return view('trainers.index', compact('trainers'));
 });
+
+
+Route::post('/trainers', function() {
+    // valide les données
+    request()->validate([
+        'name' => ['required', 'min:2', 'max:25'],
+        'genre' => ['required', 'boolean'],
+        'level' => ['required', 'integer', 'min:1', 'max:99'],
+        'image' => ['nullable'],
+    ]);
+
+    // créer le dresseur et le sauvegarder
+    $t = new Trainer;
+    $t->name = request('name');
+    $t->genre = request('genre');
+    $t->level = request('level');
+    $t->image = request('image');
+    $t->save();
+    return redirect('/trainers/'.$t->id);
+
+});
+
+// Route pour edit : renvoie sur un form pré-rempli 
+
+
+// Route pour update : traiter la modif et la sauvegarder en BDD
+
+
+// Route pour destroy : traiter la suppression
