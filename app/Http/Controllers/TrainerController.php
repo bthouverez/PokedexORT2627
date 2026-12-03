@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Trainer;
+
 
 class TrainerController extends Controller
 {
@@ -11,7 +13,8 @@ class TrainerController extends Controller
         return view('trainers.create');
     }
 
-    public function show(Trainer $trainer) {
+    public function show(int $trainer) {
+        $trainer = Trainer::find($trainer)->with('pokemons')->get()->where('id', $trainer)->first();
         return view('trainers.show', compact('trainer'));
     }
 

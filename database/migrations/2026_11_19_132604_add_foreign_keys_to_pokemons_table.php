@@ -12,8 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('pokemons', function (Blueprint $table) {
-            $table->integer('trainer_id')->nullable();
-            $table->integer('pokedex_id');
+            $table->unsignedBigInteger('trainer_id')->nullable();
+            $table->foreign('trainer_id')->references('id')->on('trainers');
+            // FOREIGN KEY trainer_id REFERENCES trainers(id)
+            $table->unsignedBigInteger('pokedex_id');
+            $table->foreign('pokedex_id')->references('id')->on('pokedex');
         });
     }
 

@@ -7,4 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class Pokedex extends Model
 {
     protected $table = 'pokedex';
+
+    public function pokemons() {
+        return $this->hasMany(Pokemon::class);
+    }
 }

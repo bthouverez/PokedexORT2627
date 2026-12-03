@@ -18,7 +18,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
         /*
         User::factory()->create([
             'name' => 'Test User',
@@ -26,17 +25,6 @@ class DatabaseSeeder extends Seeder
         ]);
         */
 
-        $p = new Pokemon;
-        $p->genre = 0;
-        $p->height = 1.2;
-        $p->weight = 5;
-        $p->life = 100;
-        $p->level = 12;
-        $p->is_shiny = 0;
-        $p->captured_at = '2026-11-19';
-        $p->image = 'img';
-        $p->pokedex_id = 149;
-        $p->save();
 
         $p=new Pokedex; $p->id = 1; $p->name = 'Bulbizarre'; $p->save();
         $p=new Pokedex; $p->id = 2; $p->name = 'Herbizarre'; $p->save();
@@ -273,6 +261,9 @@ class DatabaseSeeder extends Seeder
         $t->level = 45;
         $t->save();
 
+
+
+         Pokemon::factory(500)->create();
 
     }
 }

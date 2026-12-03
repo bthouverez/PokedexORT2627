@@ -14,6 +14,7 @@
 			<th>Capture date</th>
 			<th>Level</th>
 			<th>Shiny</th>
+			<th>Trainer</th>
 			<th>Image</th>
 		</tr>
 		@foreach($pokemons as $pokemon)
@@ -22,7 +23,7 @@
 				<td>{{ $pokemon->id }}</td>
 				<td>
 					<a href="/pokemons/{{ $pokemon->id }}">
-						{{ $pokemon->name }}
+						{{ $pokemon->pokedex->name }}
 					</a>
 				</td>
 				<td>{{ $pokemon->height }}</td>
@@ -32,6 +33,9 @@
 				<td>{{ $pokemon->captured_at }}</td>
 				<td>{{ $pokemon->level }}</td>
 				<td>{{ $pokemon->is_shiny ? 'Yes' : 'No' }}</td>
+				<td><a href="/trainers/{{ $pokemon->trainer->id }}">
+					{{ $pokemon->trainer->name }}</a>
+				</td>
 				<td><img width="150" src="{{ $pokemon->image }}" alt="Image {{ $pokemon->name}}"></td>
 
 			</tr>
