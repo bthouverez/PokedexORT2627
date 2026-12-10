@@ -178,6 +178,8 @@ class DatabaseSeeder extends Seeder
         $p=new Pokedex; $p->id = 150; $p->name = 'Mewtwo'; $p->save();
         $p=new Pokedex; $p->id = 151; $p->name = 'Mew'; $p->save();
 
+        $this->call([TypeSeeder::class]);
+
         $t = new Trainer;
         $t->name = "Pierre";
         $t->genre = 0;

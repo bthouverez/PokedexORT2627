@@ -7,6 +7,7 @@ use App\Models\Pokedex;
 
 use App\Http\Controllers\TrainerController;
 use App\Http\Controllers\PokemonController;
+use App\Http\Controllers\TypeController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -23,6 +24,7 @@ Route::get('/test', function() {
 
 Route::resource('trainers', TrainerController::class);
 Route::resource('pokemons', PokemonController::class);
+Route::resource('types', TypeController::class)->except(['create', 'store', 'edit', 'update', 'destroy']);
 /*
 Route::get('/trainers/create', [TrainerController::class, 'create']);
 Route::get('/trainers/{trainer}', [TrainerController::class, 'show']);

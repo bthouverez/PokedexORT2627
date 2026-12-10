@@ -18,6 +18,10 @@
         {!! $pokemon->is_shiny ? "<li>Shiny</li>" : "" !!}
     </ul>
 
+    @foreach($pokemon->pokedex->types as $type)
+        {{ $type->label }}<br>
+        @endforeach
+
     <a href="/pokemons/{{ $pokemon->id-1}}">Previous</a>
     <a href="/pokemons/{{ $pokemon->id+1}}">Next</a>
 @endsection

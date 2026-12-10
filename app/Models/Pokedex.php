@@ -11,4 +11,8 @@ class Pokedex extends Model
     public function pokemons() {
         return $this->hasMany(Pokemon::class);
     }
+
+    public function types() {
+        return $this->belongsToMany(Type::class, 'pokedex_types');
+    }
 }
