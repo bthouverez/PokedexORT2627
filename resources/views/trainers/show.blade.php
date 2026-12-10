@@ -13,10 +13,14 @@
         <li>level : {{ $trainer->level }}</li>
     </ul>
 
-    @foreach($trainer->pokemons as $pok)
-        {{ $pok->pokedex->name }} ({{ $pok->level }})
-        <img src="{{ $pok->image }}" alt="pokemon" width="100"> <br>
-    @endforeach
+    <div class="grid gap-4 grid-cols-5 text-center">
+        @foreach($trainer->pokemons as $pok)
+            <div class="border rounded p-4">
+            {{ $pok->pokedex->name }} ({{ $pok->level }})
+            <img src="{{ $pok->image }}" alt="pokemon" width="100" class="m-auto">
+        </div>
+        @endforeach
+    </div>
 
 
 

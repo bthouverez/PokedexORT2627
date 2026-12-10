@@ -11,6 +11,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
         <link rel="stylesheet" href="/hyperspace/assets/css/main.css" />
         <noscript><link rel="stylesheet" href="/hyperspace/assets/css/noscript.css" /></noscript>
+         <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     </head>
     <body class="is-preload">
 
